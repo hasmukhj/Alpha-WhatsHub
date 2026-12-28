@@ -1,0 +1,7 @@
+# Build output, private notes and backups
+*.zip
+backup/
+PRIVACY-DRAFT.md
+.DS_Store
+.env
+.env.*
