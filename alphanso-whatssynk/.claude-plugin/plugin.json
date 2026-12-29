@@ -1,8 +1,8 @@
 {
   "name": "alphanso-whatssynk",
   "displayName": "Alphanso WhatsSynk",
-  "version": "3.8.0",
-  "description": "Read, search, summarize and reply to your WhatsApp chats from a conversation. Connects with an API key from the WhatsSynk console. Asks before it sends anything.",
+  "version": "3.10.0",
+  "description": "Read, search, summarize and reply to your WhatsApp chats from a conversation. Each person signs in with their own WhatsSynk account. Asks before it sends anything.",
   "author": {
     "name": "Alphanso Technology",
     "url": "https://alphansotech.com"
