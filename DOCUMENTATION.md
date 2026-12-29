@@ -24,7 +24,7 @@ If your number is not listed, link it in the console or ask your workspace admin
 ### claude.ai and Claude Desktop
 
 1. Open the plugin. Under **Connectors**, add WhatsApp and select **Continue**.
-2. Open **Sign-in method** and choose **OAuth**. If the box shows **No sign-in**, change it: without a sign-in, Claude cannot read your chats.
+2. The box may start on **API key** or **No sign-in**. Open **Sign-in method** and choose **OAuth**. In an organization, do not enter an API key here: everyone who uses the connector would share it. On a personal account, you can paste your own `wmc_` key instead and skip steps 3 and 4 after you select **Add**.
 3. Select **Add**, then **Connect**. The WhatsSynk sign-in page opens.
 4. Sign in with your email code, pick one number and its permissions, and allow access.
 5. Start a new chat and ask: "What came in on WhatsApp today?"

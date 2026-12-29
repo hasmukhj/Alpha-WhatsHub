@@ -23,7 +23,9 @@ Then go to the section for where the user is. If you cannot tell, ask.
 **Set up once.** In an organization an owner does this; on a personal account the user does.
 
 1. Open the connector box from **Connectors** on the plugin's page, or with a link: [for an organization, as an owner](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Alphanso%20WhatsSynk&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp) or [for a personal account](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Alphanso%20WhatsSynk&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp).
-2. If the box shows **No sign-in** with a **Detected** label, change it. Open **Sign-in method**, choose **OAuth**, and select **Add**.
+2. The box may start on **API key** or **No sign-in**. Open **Sign-in method**, choose **OAuth**, and select **Add**. If an **OAuth client** choice appears, keep automatic registration.
+
+On a personal account only, a user who already has a `wmc_` key can keep **API key**, paste the key in the box and select **Add** instead. They then skip the sign-in below.
 
 **Each person signs in.**
 

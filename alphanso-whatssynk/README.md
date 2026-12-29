@@ -11,7 +11,7 @@ Each person signs in with their own WhatsSynk account and picks one WhatsApp num
 **claude.ai and Claude Desktop, set up once.** In an organization, an owner does this.
 
 1. Open the connector box from **Connectors** on the plugin's page, or with a link: [for an organization, as an owner](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Alphanso%20WhatsSynk&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp) or [for a personal account](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Alphanso%20WhatsSynk&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp).
-2. If the box shows **No sign-in** with a **Detected** label, do not add it like that, because it cannot read your chats. Open **Sign-in method**, choose **OAuth**, and select **Add**.
+2. The box may start on **API key** or **No sign-in**. Open **Sign-in method**, choose **OAuth**, and select **Add**. In an organization, do not enter an API key here: everyone who uses the connector would share it. On a personal account, you can use your own `wmc_` key instead of OAuth.
 
 **Then each person signs in.**
 
