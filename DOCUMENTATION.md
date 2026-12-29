@@ -75,6 +75,8 @@ The plugin instructs Claude to show you every message and wait for your approval
 - Never share a `wmc_` key or paste it into a chat. Anyone who has it can read that number's chats and send from it. If a key is exposed, delete it in the console and create a new one.
 - WhatsApp may restrict or ban accounts that use linked automation or send bulk messages. Do not use this plugin for bulk or unwanted messaging.
 
+See the [Privacy Policy](https://whatsapp-mcp.alphanso-ai.in/privacy-policy).
+
 ## Get help
 
 Open an issue on this repository's **Issues** page. Issues can be public: do not include keys, phone numbers, or messages.

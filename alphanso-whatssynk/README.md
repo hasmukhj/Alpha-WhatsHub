@@ -51,6 +51,8 @@ The plugin connects to one server, `whatsapp-mcp.alphanso-ai.in`, run by Alphans
 
 To stop access, disconnect the connector in Claude, or delete the key in the console under the number's MCP connections. To unlink the number itself, remove the device on your phone under Linked devices.
 
+See the [Privacy Policy](https://whatsapp-mcp.alphanso-ai.in/privacy-policy).
+
 ## Limits
 
 WhatsApp may restrict or ban accounts that use linked automation or send bulk messages. Do not use this plugin for bulk or unwanted messaging.
