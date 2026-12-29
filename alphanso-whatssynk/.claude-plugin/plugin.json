@@ -1,11 +1,20 @@
 {
   "name": "alphanso-whatssynk",
   "displayName": "Alphanso WhatsSynk",
-  "version": "3.7.0",
-  "description": "Read, search, summarize and reply to your WhatsApp chats from a conversation. Connects with an API key from the WhatsSynk console. Asks before it sends anything.",
+  "version": "3.10.1",
+  "description": "Read, search, summarize and reply to your WhatsApp chats from a conversation. Each person signs in with their own WhatsSynk account. Asks before it sends anything.",
   "author": {
     "name": "Alphanso Technology",
     "url": "https://alphansotech.com"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "WhatsSynk API key",
+      "description": "Paste the wmc_ header token from the WhatsSynk console (https://whatsapp-mcp.alphanso-ai.in/): Numbers > your number > MCP connections > New connection. WhatsApp is not added until a key is saved.",
+      "sensitive": true,
+      "required": true
+    }
+  }
 }

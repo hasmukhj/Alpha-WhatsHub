@@ -1,0 +1,12 @@
+{
+  "name": "alphanso",
+  "owner": { "name": "Alphanso Technology" },
+  "description": "Claude plugins from Alphanso Technology",
+  "plugins": [
+    {
+      "name": "alphanso-whatssynk",
+      "source": "./alphanso-whatssynk",
+      "description": "Read, search, summarize and reply to your WhatsApp chats. Connects through the Alphanso WhatsSynk server and asks before it sends anything."
+    }
+  ]
+}
