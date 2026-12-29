@@ -16,11 +16,13 @@ If you see **Request** or **Not available to org members**, an organization owne
 
 In an organization, everyone who uses the connector shares that key, so they can all read that number's chats and send from it. Use a shared company number.
 
-**Claude Code:** run this in your terminal (zsh) and paste the token when asked. Claude Code stores it in `~/.claude.json`. Do not sign in through `/mcp`, because that uses OAuth.
+**Claude Code:** installing the plugin from `/plugin` asks for the key. WhatsApp is not added until you save one. Claude Code keeps the key in its credential store (the macOS Keychain on a Mac). To enter or replace the key later, run this in a session, then restart Claude Code:
 
 ```
-read -s "WKEY?Paste header token: " && claude mcp add --transport http --scope user whatsapp https://whatsapp-mcp.alphanso-ai.in/mcp --header "Authorization: Bearer $WKEY"; unset WKEY
+/plugin configure alphanso-whatssynk@alphanso
 ```
+
+If you connected an earlier version with `claude mcp add`, remove that entry with `claude mcp remove --scope user whatsapp`.
 
 **Other clients:** use the URL `https://whatsapp-mcp.alphanso-ai.in/mcp` and the header `Authorization: Bearer YOUR_HEADER_TOKEN`. Do not choose OAuth.
 

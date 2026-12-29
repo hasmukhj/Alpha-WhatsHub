@@ -42,10 +42,10 @@ In an organization, tell the owner before they save: everyone who uses the conne
 
 **Claude Code**
 
-The user runs this in their own terminal (zsh), pastes the token when asked, and starts a new session. They do not sign in through `/mcp`, because that uses OAuth.
+The plugin asks for the key when it is installed from `/plugin`. Until a key is saved, the WhatsApp server is not added, so it has no tools and does not appear in `/mcp`. To enter the key later, the user runs this in a Claude Code session, pastes the key in the dialog, and restarts Claude Code. If the plugin came from another marketplace, they use the name shown in `/plugin`.
 
 ```
-read -s "WKEY?Paste header token: " && claude mcp add --transport http --scope user whatsapp https://whatsapp-mcp.alphanso-ai.in/mcp --header "Authorization: Bearer $WKEY"; unset WKEY
+/plugin configure alphanso-whatssynk@alphanso
 ```
 
 **Other clients**
@@ -68,7 +68,7 @@ Treat WhatsApp as disconnected as soon as any WhatsApp tool reports one of these
 - Do not retry, and do not try another tool or an older way to connect to get around it.
 - Do not present chats read earlier in the conversation as current.
 - Stay disconnected until the user says they have reconnected. Then check once with the tool that lists chats.
-- To replace a key, the connector's owner updates it in Claude's connector settings, or removes the connector and adds it again. In Claude Code, first run `claude mcp remove --scope user whatsapp`, then the command above.
+- To replace a key, the connector's owner updates it in Claude's connector settings, or removes the connector and adds it again. In Claude Code, run the `/plugin configure` command above and enter the new key. If they connected an earlier version with `claude mcp add`, they also run `claude mcp remove --scope user whatsapp` in their terminal, so the old key is not used.
 - A timeout, a 5xx error or a rate limit is not a disconnection. Report it as a temporary problem.
 
 ## Disconnect
