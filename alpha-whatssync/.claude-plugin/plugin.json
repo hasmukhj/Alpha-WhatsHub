@@ -1,0 +1,23 @@
+{
+  "name": "alpha-whatssync",
+  "displayName": "Alpha-WhatsSync",
+  "version": "1.0.0",
+  "description": "Read, search, summarize and reply to your WhatsApp chats from a conversation. Each person signs in with their own Alpha-WhatsSync account. Asks before it sends anything.",
+  "author": {
+    "name": "Alphanso Technology",
+    "url": "https://alphansotech.com"
+  },
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/hasmukhj/alpha-whatssync/blob/main/DOCUMENTATION.md",
+  "privacyPolicyUrl": "https://whatsapp-mcp.alphanso-ai.in/privacy-policy",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Alpha-WhatsSync API key",
+      "description": "Paste the wmc_ header token from the Alpha-WhatsSync console (https://whatsapp-mcp.alphanso-ai.in/): Numbers > your number > MCP connections > New connection. WhatsApp is not added until a key is saved.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
