@@ -5,6 +5,7 @@ Made by Alphanso Technology. Not made, endorsed or supported by WhatsApp, Meta o
 Alpha WhatsHub lets Claude read, search, summarize and reply to the chats of one WhatsApp number that you choose.
 
 - [Before you start](#before-you-start)
+- [Before you link a number](#before-you-link-a-number)
 - [Connect WhatsApp](#connect-whatsapp)
 - [Use it](#use-it)
 - [Fix a problem](#fix-a-problem)
@@ -14,8 +15,6 @@ Alpha WhatsHub lets Claude read, search, summarize and reply to the chats of one
 
 ## Before you start
 
-This plugin is for numbers connected through WhatsApp's official Meta Cloud API. The Alpha WhatsHub service can also link numbers with a QR code. The plugin instructs Claude not to use those numbers; this is an instruction to Claude, not a block on the server.
-
 You need:
 
 - A Claude account, with the Alpha WhatsHub plugin added
@@ -23,6 +22,13 @@ You need:
 - Your own API key. Create your own `wmc_` key in the [Alpha WhatsHub console](https://whatsapp-mcp.alphanso-ai.in/) under **Numbers** > your number > **MCP connections** > **New connection**.
 
 If your number is not listed, link it in the console or ask your workspace admin for access.
+
+## Before you link a number
+
+A number can be connected in two ways:
+
+- **Meta Cloud API:** WhatsApp's official API for businesses.
+- **QR code (linked device):** this is not an official WhatsApp API. WhatsApp may restrict or ban a number that is used this way. Use it only if you accept that risk, and only with your own number.
 
 ## Connect WhatsApp
 
@@ -71,6 +77,7 @@ Only direct chats stored in Alpha WhatsHub are available. Groups, photos and fil
 
 - **claude.ai and Claude Desktop:** disconnect WhatsApp in your connectors. This affects only you.
 - **Claude Code:** uninstall the plugin, and delete the key in the console.
+- **Unlink the number itself:** remove the device on your phone under **Linked devices**.
 
 ## Data and safety
 

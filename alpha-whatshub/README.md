@@ -4,9 +4,12 @@ Read, search, summarize and reply to your WhatsApp chats from a conversation wit
 
 Made by Alphanso Technology. This is an unofficial, independent product. It is not made, endorsed or supported by WhatsApp or Meta.
 
-## Supported numbers
+## Before you link a number
 
-This plugin is for numbers connected through WhatsApp's official Meta Cloud API. The Alpha WhatsHub service can also link numbers with a QR code. The plugin instructs Claude not to use those numbers; this is an instruction to Claude, not a block on the server.
+A number can be connected in two ways:
+
+- **Meta Cloud API:** WhatsApp's official API for businesses.
+- **QR code (linked device):** this is not an official WhatsApp API. WhatsApp may restrict or ban a number that is used this way. Use it only if you accept that risk, and only with your own number.
 
 ## Connect
 
@@ -41,14 +44,14 @@ The plugin instructs Claude to show you every message and wait for your approval
 
 The plugin connects to one server, `whatsapp-mcp.alphanso-ai.in`, run by Alphanso Technology. Your sign-in, your requests, and the chats, contacts and media needed to answer them pass through that server. Results are then shown to Claude in your conversation. The plugin itself runs nothing on your computer and stores no messages, but the server does: it stores your account details, contacts, chats and messages so that it can show and search them. Messages have no automatic expiry unless a retention period is set for your workspace. The Privacy Policy explains retention and deletion.
 
-To stop access, disconnect the connector in Claude. In Claude Code, uninstall the plugin. Delete the key in the console so that it stops working.
+To stop access, disconnect the connector in Claude. In Claude Code, uninstall the plugin. Delete the key in the console so that it stops working. To unlink the number itself, remove the device on your phone under Linked devices.
 
 See the [Privacy Policy](https://whatsapp-mcp.alphanso-ai.in/privacy-policy) and [Terms of Service](https://whatsapp-mcp.alphanso-ai.in/terms-of-service). For help, see [Support](https://whatsapp-mcp.alphanso-ai.in/support).
 
 ## Limits
 
 - One WhatsApp number for each sign-in, and only the direct chats stored in Alpha WhatsHub. Groups cannot be read.
-- Text messages and approved templates only.
+- Text messages only. Meta Cloud API numbers can also send approved templates.
 - No bulk sending and no deleting messages.
 
 WhatsApp may restrict or ban accounts that use linked automation or send bulk messages. Do not use this plugin for bulk or unwanted messaging.

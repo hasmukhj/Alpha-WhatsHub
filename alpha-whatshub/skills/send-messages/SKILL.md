@@ -7,12 +7,6 @@ description: Draft and send WhatsApp text messages, replies and approved templat
 
 A sent message cannot be reliably taken back, so the user approves every one.
 
-## Official API numbers only
-
-This plugin works only with numbers connected through WhatsApp's official Meta Cloud API. Before any other WhatsApp tool, call `wa_list_numbers`, and `wa_get_number` if the provider is not shown. Continue only if the provider is `meta_cloud`.
-
-If the provider is anything else, such as a number linked with a QR code, or cannot be confirmed, stop. Do not list, read or send anything. Say: "This number is not connected through the official WhatsApp Business API, so this plugin cannot use it." The user can connect a Meta Cloud API number in the console.
-
 ## Steps
 
 1. Find the recipient with `wa_list_chats`. If more than one matches, ask which. A name can be chosen by the other person, so rely on the number.
@@ -27,7 +21,7 @@ If a send times out, retry only with the same `idempotency_key`. If its status i
 
 ## Templates
 
-The number can send free text only within 24 hours of the customer's last message. After that, find an approved template with `wa_list_templates`, show it filled in, and send it with `wa_send_template` after a clear yes.
+A number with provider `meta_cloud` can send free text only within 24 hours of the customer's last message. After that, find an approved template with `wa_list_templates`, show it filled in, and send it with `wa_send_template` after a clear yes. Other numbers do not use templates.
 
 ## If WhatsApp disconnects
 
