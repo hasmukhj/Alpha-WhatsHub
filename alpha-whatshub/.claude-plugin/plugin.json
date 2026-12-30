@@ -9,7 +9,7 @@
   },
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/hasmukhj/Alpha-WhatsHub/blob/main/DOCUMENTATION.md",
+  "documentationUrl": "https://github.com/hasmukhj/Alpha-WhatsHub/blob/main/alpha-whatshub/README.md",
   "privacyPolicyUrl": "https://whatsapp-mcp.alphanso-ai.in/privacy-policy",
   "homepage": "https://whatsapp-mcp.alphanso-ai.in/",
   "keywords": [

@@ -4,6 +4,16 @@ Read, search, summarize and reply to your WhatsApp chats from a conversation wit
 
 Made by Alphanso Technology. This is an unofficial, independent product. It is not made, endorsed or supported by WhatsApp or Meta.
 
+## Install
+
+**claude.ai:** in [your plugins](https://claude.ai/customize/plugins/yours), select **Add** > **Add marketplace** and enter this repository's URL. Then add **Alpha WhatsHub**.
+
+**Claude Code:**
+
+```
+/plugin install alpha-whatshub --marketplace hasmukhj/Alpha-WhatsHub
+```
+
 ## Before you link a number
 
 A number can be connected in two ways:
