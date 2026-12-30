@@ -74,7 +74,7 @@ Only direct chats stored in Alpha WhatsHub are available. Groups, photos and fil
 ## Data and safety
 
 - The plugin connects to one server, `whatsapp-mcp.alphanso-ai.in`, run by Alphanso Technology. Your sign-in, your requests, and the chats, contacts and media needed to answer them pass through it. The results are shown to Claude in your conversation.
-- The plugin itself runs nothing on your computer and stores no messages.
+- The plugin itself runs nothing on your computer and stores no messages, but the server does: it stores your account details, contacts, chats and messages so that it can show and search them. Messages have no automatic expiry unless a retention period is set for your workspace. The Privacy Policy explains retention and deletion.
 - Never share a `wmc_` key or paste it into a chat. Anyone who has it can read that number's chats and send from it. If a key is exposed, delete it in the console and create a new one.
 - WhatsApp may restrict or ban accounts that use linked automation or send bulk messages. Do not use this plugin for bulk or unwanted messaging.
 

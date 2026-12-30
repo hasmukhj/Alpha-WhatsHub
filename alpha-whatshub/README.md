@@ -35,7 +35,7 @@ The plugin instructs Claude to show you every message and wait for your approval
 
 ## Data
 
-The plugin connects to one server, `whatsapp-mcp.alphanso-ai.in`, run by Alphanso Technology. Your sign-in, your requests, and the chats, contacts and media needed to answer them pass through that server. Results are then shown to Claude in your conversation. The plugin itself runs nothing on your computer and stores no messages.
+The plugin connects to one server, `whatsapp-mcp.alphanso-ai.in`, run by Alphanso Technology. Your sign-in, your requests, and the chats, contacts and media needed to answer them pass through that server. Results are then shown to Claude in your conversation. The plugin itself runs nothing on your computer and stores no messages, but the server does: it stores your account details, contacts, chats and messages so that it can show and search them. Messages have no automatic expiry unless a retention period is set for your workspace. The Privacy Policy explains retention and deletion.
 
 To stop access, disconnect the connector in Claude. In Claude Code, uninstall the plugin. Delete the key in the console so that it stops working. To unlink the number itself, remove the device on your phone under Linked devices.
 
