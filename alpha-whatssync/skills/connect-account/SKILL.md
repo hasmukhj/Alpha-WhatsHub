@@ -5,7 +5,7 @@ description: Connect, check or disconnect the user's WhatsApp account. Use when 
 
 # Connect a WhatsApp account
 
-Each person connects with their own WhatsSynk account and picks one WhatsApp number.
+Each person connects with their own Alpha-WhatsSync account and picks one WhatsApp number.
 
 - **claude.ai and Claude Desktop:** sign in with OAuth. No key is needed.
 - **Claude Code and other clients that send headers:** a `wmc_` key for one number, made in the [console](https://whatsapp-mcp.alphanso-ai.in/).
@@ -22,40 +22,29 @@ Then go to the section for where the user is. If you cannot tell, ask.
 
 **Set up once.** In an organization an owner does this; on a personal account the user does.
 
-1. Open the connector box from **Connectors** on the plugin's page, or with a link: [for an organization, as an owner](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Alphanso%20WhatsSynk&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp) or [for a personal account](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Alphanso%20WhatsSynk&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp).
+1. Open the connector box from **Connectors** on the plugin's page, or with a link: [for an organization, as an owner](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Alpha-WhatsSync&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp) or [for a personal account](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Alpha-WhatsSync&connectorUrl=https%3A%2F%2Fwhatsapp-mcp.alphanso-ai.in%2Fmcp).
 2. The box may start on **API key** or **No sign-in**. Open **Sign-in method**, choose **OAuth**, and select **Add**. If an **OAuth client** choice appears, keep automatic registration.
 
 On a personal account only, a user who already has a `wmc_` key can keep **API key**, paste the key in the box and select **Add** instead. They then skip the sign-in below.
 
 **Each person signs in.**
 
-1. Open the connector and select **Connect**. The WhatsSynk sign-in page opens.
+1. Open the connector and select **Connect**. The Alpha-WhatsSync sign-in page opens.
 2. Sign in with their own email code, pick one number and its permissions, and allow access.
 3. Start a new chat.
 
-A member who sees **Request** or **Not available to org members** needs an owner to do the setup first, or can add WhatsApp alone in the desktop app: see **Connect without an owner**. If no number is listed on the sign-in page, the user links one in the console, or asks the workspace admin for access to theirs.
+A member who sees **Request** or **Not available to org members** needs an owner to do the setup first. If no number is listed on the sign-in page, the user links one in the console, or asks the workspace admin for access to theirs.
 
 Do not suggest **API key** in an organization: everyone who uses the connector would share that key, and could read that number's chats and send from it.
 
-## Connect without an owner
-
-This works only in the Claude Desktop app on a computer, not on the claude.ai website or a phone. Each person adds it for themselves with their own key.
-
-1. Create a key: see **Create a token**.
-2. Get the Alphanso WhatsSynk extension file, which ends in `.mcpb`, from the person who shared this plugin.
-3. In Claude Desktop, open **Settings** > **Desktop app** > **Extensions** > **Manage**, drag the file onto the page and select **Install**.
-4. Paste the key in the **WhatsSynk API key** box, save, and start a new chat.
-
-If the app says the extension is not allowed in the organization, an owner has to allow it. To replace a key, the user changes it in the extension's settings.
-
 ## Connect in Claude Code
 
-Ask one question first: "Do you already have a header token from the WhatsSynk console?" Ask only whether they have it, never for the token itself. If they do not, or lost it, give the steps in **Create a token** and wait until the user says it is done.
+Ask one question first: "Do you already have a header token from the Alpha-WhatsSync console?" Ask only whether they have it, never for the token itself. If they do not, or lost it, give the steps in **Create a token** and wait until the user says it is done.
 
 The plugin asks for the key when it is installed from `/plugin`. Until a key is saved, the WhatsApp server is not added, so it has no tools and does not appear in `/mcp`. To enter the key later, the user runs this in a Claude Code session, pastes the key in the dialog, and restarts Claude Code. If the plugin came from another marketplace, they use the name shown in `/plugin`.
 
 ```
-/plugin configure alphanso-whatssynk@alphanso
+/plugin configure alpha-whatssync@alphanso
 ```
 
 **Other clients:** use the server URL `https://whatsapp-mcp.alphanso-ai.in/mcp` with OAuth, or with the header `Authorization: Bearer YOUR_HEADER_TOKEN`. Do not choose no sign-in.
@@ -79,7 +68,7 @@ Treat WhatsApp as disconnected as soon as any WhatsApp tool reports one of these
 
 | What the tool reports | What to say | What fixes it |
 |---|---|---|
-| 401, unauthorized, invalid or expired token | "WhatsApp is disconnected: the sign-in or key is no longer valid." | In claude.ai or Claude Desktop, select **Connect** on the connector and sign in again. In Claude Code or the desktop extension, enter a new key |
+| 401, unauthorized, invalid or expired token | "WhatsApp is disconnected: the sign-in or key is no longer valid." | In claude.ai or Claude Desktop, select **Connect** on the connector and sign in again. In Claude Code, enter a new key |
 | The number is logged out, unlinked or not connected | "WhatsApp is disconnected: the number is no longer linked." | Link the number again in the [console](https://whatsapp-mcp.alphanso-ai.in/). The sign-in or key may still work after that |
 
 - Do not retry, and do not try another tool or an older way to connect to get around it.

@@ -4,9 +4,9 @@
   "description": "Claude plugins from Alphanso Technology",
   "plugins": [
     {
-      "name": "alphanso-whatssynk",
-      "source": "./alphanso-whatssynk",
-      "description": "Read, search, summarize and reply to your WhatsApp chats. Connects through the Alphanso WhatsSynk server and asks before it sends anything."
+      "name": "alpha-whatssync",
+      "source": "./alpha-whatssync",
+      "description": "Read, search, summarize and reply to your WhatsApp chats. Connects through the Alpha-WhatsSync server and asks before it sends anything."
     }
   ]
 }

@@ -1,6 +1,6 @@
-# Alphanso WhatsSynk documentation
+# Alpha-WhatsSync documentation
 
-Alphanso WhatsSynk lets Claude read, search, summarize and reply to the chats of one WhatsApp number that you choose.
+Alpha-WhatsSync lets Claude read, search, summarize and reply to the chats of one WhatsApp number that you choose.
 
 - [Before you start](#before-you-start)
 - [Connect WhatsApp](#connect-whatsapp)
@@ -14,8 +14,8 @@ Alphanso WhatsSynk lets Claude read, search, summarize and reply to the chats of
 
 You need:
 
-- A Claude account, with the Alphanso WhatsSynk plugin added
-- An account in the [WhatsSynk console](https://whatsapp-mcp.alphanso-ai.in/), with your WhatsApp number linked under **Numbers**
+- A Claude account, with the Alpha-WhatsSync plugin added
+- An account in the [Alpha-WhatsSync console](https://whatsapp-mcp.alphanso-ai.in/), with your WhatsApp number linked under **Numbers**
 
 If your number is not listed, link it in the console or ask your workspace admin for access.
 
@@ -25,7 +25,7 @@ If your number is not listed, link it in the console or ask your workspace admin
 
 1. Open the plugin. Under **Connectors**, add WhatsApp and select **Continue**.
 2. The box may start on **API key** or **No sign-in**. Open **Sign-in method** and choose **OAuth**. In an organization, do not enter an API key here: everyone who uses the connector would share it. On a personal account, you can paste your own `wmc_` key instead and skip steps 3 and 4 after you select **Add**.
-3. Select **Add**, then **Connect**. The WhatsSynk sign-in page opens.
+3. Select **Add**, then **Connect**. The Alpha-WhatsSync sign-in page opens.
 4. Sign in with your email code, pick one number and its permissions, and allow access.
 5. Start a new chat and ask: "What came in on WhatsApp today?"
 
@@ -34,7 +34,7 @@ If your number is not listed, link it in the console or ask your workspace admin
 ### Claude Code
 
 1. In the console, open **Numbers** > your number > **MCP connections** > **New connection** and create a header token. The `wmc_` key is shown once.
-2. Install the plugin from `/plugin` and paste the key when asked. To enter it later, run `/plugin configure alphanso-whatssynk@alphanso`.
+2. Install the plugin from `/plugin` and paste the key when asked. To enter it later, run `/plugin configure alpha-whatssync@alphanso`.
 3. Restart Claude Code.
 
 WhatsApp is not added until a key is saved.
@@ -48,7 +48,7 @@ Ask in your own words:
 - "Find the message where Ravi sent the office address"
 - "Reply to Priya that I will be 10 minutes late"
 
-In Claude Code, `/alphanso-whatssynk:recent` summarizes the last 24 hours and lists the chats that need a reply.
+In Claude Code, `/alpha-whatssync:recent` summarizes the last 24 hours and lists the chats that need a reply.
 
 The plugin instructs Claude to show you every message and wait for your approval before sending it. Check the recipient and the text before you approve.
 
