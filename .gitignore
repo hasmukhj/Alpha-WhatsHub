@@ -1,5 +1,6 @@
 # Build output, private notes and backups
 *.zip
+*.mcpb
 backup/
 PRIVACY-DRAFT.md
 .DS_Store
