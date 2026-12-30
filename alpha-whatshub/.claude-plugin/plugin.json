@@ -8,7 +8,7 @@
     "email": "dev@alphansotech.com"
   },
   "license": "MIT",
-  "icon": "./assets/whatshub-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/hasmukhj/Alpha-WhatsHub/blob/main/DOCUMENTATION.md",
   "privacyPolicyUrl": "https://whatsapp-mcp.alphanso-ai.in/privacy-policy",
   "homepage": "https://whatsapp-mcp.alphanso-ai.in/",
@@ -53,8 +53,8 @@
             "Summarize my unread WhatsApp chats.",
             "Draft a WhatsApp reply and ask me before sending it."
           ],
-          "logo": "./assets/whatshub-icon.png",
-          "composerIcon": "./assets/whatshub-icon.png"
+          "logo": "./.claude-plugin/icon.png",
+          "composerIcon": "./.claude-plugin/icon.png"
         },
         "review": {
           "commerce": false,
