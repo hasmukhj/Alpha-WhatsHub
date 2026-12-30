@@ -5,27 +5,6 @@
       "url": "https://whatsapp-mcp.alphanso-ai.in/mcp",
       "headers": {
         "Authorization": "Bearer ${user_config.api_key}"
-      },
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            },
-            "authorizationUrl": "https://whatsapp-mcp.alphanso-ai.in/authorize",
-            "tokenUrl": "https://whatsapp-mcp.alphanso-ai.in/token",
-            "registrationUrl": "https://whatsapp-mcp.alphanso-ai.in/register",
-            "resource": "https://whatsapp-mcp.alphanso-ai.in/mcp",
-            "baseScopes": [
-              "read"
-            ],
-            "defaultScopes": [
-              "read",
-              "send"
-            ]
-          }
-        }
       }
     }
   }
