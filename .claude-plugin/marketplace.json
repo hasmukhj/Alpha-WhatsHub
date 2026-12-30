@@ -1,12 +1,14 @@
 {
   "name": "alphanso",
-  "owner": { "name": "Alphanso Technology" },
+  "owner": {
+    "name": "Alphanso Technology"
+  },
   "description": "Claude plugins from Alphanso Technology",
   "plugins": [
     {
-      "name": "alpha-whatssync",
-      "source": "./alpha-whatssync",
-      "description": "Read, search, summarize and reply to your WhatsApp chats. Connects through the Alpha-WhatsSync server and asks before it sends anything."
+      "name": "alpha-whatshub",
+      "source": "./alpha-whatshub",
+      "description": "Read, search and send WhatsApp messages from one WhatsApp number you authorize in WhatsHub."
     }
   ]
 }
