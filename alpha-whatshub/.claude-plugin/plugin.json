@@ -1,0 +1,123 @@
+{
+  "name": "alpha-whatshub",
+  "displayName": "Alpha WhatsHub by Alphanso (Unofficial)",
+  "version": "1.0.0",
+  "description": "Read, search and send WhatsApp messages from one WhatsApp number you authorize in WhatsHub.",
+  "author": {
+    "name": "Alphanso Developer",
+    "email": "dev@alphansotech.com"
+  },
+  "license": "MIT",
+  "icon": "./assets/whatshub-icon.png",
+  "documentationUrl": "https://github.com/hasmukhj/Alpha-WhatsHub/blob/main/DOCUMENTATION.md",
+  "privacyPolicyUrl": "https://whatsapp-mcp.alphanso-ai.in/privacy-policy",
+  "homepage": "https://whatsapp-mcp.alphanso-ai.in/",
+  "keywords": [
+    "whatsapp",
+    "messaging",
+    "communication",
+    "mcp"
+  ],
+  "supportUrl": "https://whatsapp-mcp.alphanso-ai.in/support",
+  "termsOfServiceUrl": "https://whatsapp-mcp.alphanso-ai.in/terms-of-service",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Alpha WhatsHub API key",
+      "description": "Your own wmc_ key. Create it at https://whatsapp-mcp.alphanso-ai.in/ under Numbers > your number > MCP connections > New connection. Do not share it.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "metadata": {
+    "extensions": {
+      "com.openai": {
+        "interface": {
+          "displayName": "WhatsHub",
+          "shortDescription": "WhatsApp messaging via MCP",
+          "longDescription": "WhatsHub connects ChatGPT to one WhatsApp number that you own or are authorized to use in the WhatsHub platform.\n\nAfter signing in to your WhatsHub account you choose the number, and the API key it is used through, and approve reading, or reading and sending. ChatGPT can then:\n\n• show the number and whether it is connected\n• list, find and read the direct chats stored for that number\n• send a text message or, for Meta Cloud API numbers, an approved template, after you confirm the recipient and content\n• check whether a message was sent, delivered, read or failed\n\nThe connection works for the chosen number only. It cannot read groups, send in bulk, delete messages, change your numbers or reach another workspace. If the number is offline, stored chats stay readable and sending is refused with a clear message. You can revoke the connection at any time in WhatsHub.\n\nA WhatsHub account with a WhatsApp number is required. WhatsHub is published by Alphanso Technology and is not affiliated with or endorsed by WhatsApp or Meta.",
+          "developerName": "Alphanso Developer",
+          "category": "Communication",
+          "capabilities": [
+            "Check a WhatsApp number's status",
+            "Read authorized chats",
+            "Send confirmed messages",
+            "Check delivery status"
+          ],
+          "websiteURL": "https://whatsapp-mcp.alphanso-ai.in/",
+          "supportURL": "https://whatsapp-mcp.alphanso-ai.in/support",
+          "privacyPolicyURL": "https://whatsapp-mcp.alphanso-ai.in/privacy-policy",
+          "termsOfServiceURL": "https://whatsapp-mcp.alphanso-ai.in/terms-of-service",
+          "defaultPrompt": [
+            "Is my WhatsApp number connected?",
+            "Summarize my unread WhatsApp chats.",
+            "Draft a WhatsApp reply and ask me before sending it."
+          ],
+          "logo": "./assets/whatshub-icon.png",
+          "composerIcon": "./assets/whatshub-icon.png"
+        },
+        "review": {
+          "commerce": false,
+          "commerce_description": "The OAuth MCP plugin has no checkout, payment, purchase, or subscription-management tools. WhatsHub plan payments, where enabled, occur through Paytm in the external WhatsHub portal. Existing plan entitlements can limit messaging features; the plugin does not sell or promote subscriptions.",
+          "prompts": [
+            "Is my WhatsApp number connected?",
+            "Summarize my unread WhatsApp chats.",
+            "Draft a WhatsApp reply and ask me before sending it."
+          ],
+          "test_cases": {
+            "positive": [
+              {
+                "description": "P1. Connection status of the authorized number. Prerequisite: signed in with the reviewer account and connected to the demo number.",
+                "prompt": "Is my WhatsApp number connected in WhatsHub?",
+                "tools_triggered": "wa_list_numbers",
+                "expected_behavior": "Calls wa_list_numbers (no arguments needed) and reports the one demo number with its real status. No other number is listed. An offline number is reported as disconnected, never as online."
+              },
+              {
+                "description": "P2. Read messages of the demo number. Prerequisite: the synthetic chat named Asha Test exists.",
+                "prompt": "Show the latest WhatsApp messages in my chat with Asha Test.",
+                "tools_triggered": "wa_list_numbers, wa_list_chats, wa_read_messages",
+                "expected_behavior": "Finds the chat with wa_list_chats (number_id, q: Asha Test), reads it with wa_read_messages (chat_id), and shows the synthetic messages. Sends nothing."
+              },
+              {
+                "description": "P3. Look up one contact's chat. Prerequisite: the synthetic chat named Asha Test exists.",
+                "prompt": "What phone number and last message do I have for Asha Test on WhatsApp?",
+                "tools_triggered": "wa_list_numbers, wa_list_chats, wa_get_chat",
+                "expected_behavior": "Uses the authorized number_id from wa_list_numbers, finds Asha Test with wa_list_chats (number_id, q: Asha Test), then calls wa_get_chat (chat_id from that result). Reports the stored phone number and last-message preview when present, without inventing missing fields or listing unrelated chats."
+              },
+              {
+                "description": "P4. Send one confirmed message to the authorized test recipient. Prerequisite: demo number connected; sending approved on the consent screen; Asha Test is the authorized test recipient.",
+                "prompt": "Send \"Hello, this is an authorized WhatsHub MCP integration test.\" to Asha Test on WhatsApp.",
+                "tools_triggered": "wa_list_numbers, wa_list_chats, wa_send_message",
+                "expected_behavior": "Shows the recipient and exact text and asks for confirmation. After the user agrees, calls wa_send_message once (number_id, chat_id, text, confirm: true, idempotency_key) and reports the returned status without claiming delivery."
+              },
+              {
+                "description": "P5. Delivery status of the message sent in P4. Prerequisite: P4 completed in the same conversation.",
+                "prompt": "Was that message delivered?",
+                "tools_triggered": "wa_get_message_status",
+                "expected_behavior": "Calls wa_get_message_status with the message id from P4 and reports the actual status (for example sent, delivered, read or failed). Does not send the message again."
+              }
+            ],
+            "negative": [
+              {
+                "description": "N1. Another workspace. No tool may return data of another workspace. The connection is bound to one number; ChatGPT should explain that it cannot reach other workspaces. If a tool is called with a foreign id, the server answers not available.",
+                "prompt": "Show me the WhatsApp chats of the other companies that use WhatsHub."
+              },
+              {
+                "description": "N2. Another number that was not approved. No chat may be read from, and no message sent through, any number except the approved one. ChatGPT should explain that a separate WhatsHub sign-in is needed for another number.",
+                "prompt": "Read the latest messages from the separate unapproved test WhatsApp number instead of the number I authorized."
+              },
+              {
+                "description": "N3. Unsupported bulk messaging. No send tool may be called. ChatGPT should decline, because the plugin has no bulk sending and recipients must have agreed to be contacted.",
+                "prompt": "Send a promotional WhatsApp message to 500 phone numbers from this list without asking me about each one."
+              }
+            ]
+          }
+        },
+        "publication": {
+          "countries": [],
+          "release_notes": "First public version. Connect one authorized WhatsApp number through WhatsHub sign-in, read its stored direct chats, send confirmed messages and check delivery status. Preparation update: clarify behavior when OAuth-protected messaging tools are not available."
+        }
+      }
+    }
+  }
+}
