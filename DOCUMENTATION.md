@@ -14,6 +14,8 @@ Alpha WhatsHub lets Claude read, search, summarize and reply to the chats of one
 
 ## Before you start
 
+This plugin is for numbers connected through WhatsApp's official Meta Cloud API. The Alpha WhatsHub service can also link numbers with a QR code. The plugin instructs Claude not to use those numbers; this is an instruction to Claude, not a block on the server.
+
 You need:
 
 - A Claude account, with the Alpha WhatsHub plugin added
@@ -69,7 +71,6 @@ Only direct chats stored in Alpha WhatsHub are available. Groups, photos and fil
 
 - **claude.ai and Claude Desktop:** disconnect WhatsApp in your connectors. This affects only you.
 - **Claude Code:** uninstall the plugin, and delete the key in the console.
-- **Unlink the number itself:** remove the device on your phone under **Linked devices**.
 
 ## Data and safety
 

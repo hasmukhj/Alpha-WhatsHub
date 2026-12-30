@@ -9,9 +9,15 @@ Each person connects with their own Alpha WhatsHub account and picks one WhatsAp
 
 In Claude Code the plugin asks for an API key (`wmc_`). In claude.ai and Claude Desktop the user chooses **API key** or **OAuth**. Create your own `wmc_` key in the [Alpha WhatsHub console](https://whatsapp-mcp.alphanso-ai.in/) under **Numbers** > your number > **MCP connections** > **New connection**.
 
+## Official API numbers only
+
+This plugin works only with numbers connected through WhatsApp's official Meta Cloud API. Before any other WhatsApp tool, call `wa_list_numbers`, and `wa_get_number` if the provider is not shown. Continue only if the provider is `meta_cloud`.
+
+If the provider is anything else, such as a number linked with a QR code, or cannot be confirmed, stop. Do not list, read or send anything. Say: "This number is not connected through the official WhatsApp Business API, so this plugin cannot use it." The user can connect a Meta Cloud API number in the console.
+
 ## Check first
 
-Call `wa_list_numbers`, if it is available. If it works, report the number and its real status, and stop. If the number is offline, follow **Disconnected**. Otherwise continue below.
+Call `wa_list_numbers`, if it is available. If it works, check the provider as described above, report the number and its real status, and stop. If the number is offline, follow **Disconnected**. Otherwise continue below.
 
 If the only WhatsApp tools available are `wa_list_verifiable_numbers`, `wa_request_number_verification` and `wa_verify_number_otp`, the user is not signed in. In Claude Code, go to **Connect in Claude Code**. In claude.ai or Claude Desktop, the connector was probably added with **No sign-in**. Do not call them. Say: "WhatsApp was added without a sign-in, so it cannot read your chats." The person who added the connector (in an organization, an owner) removes it, because its sign-in cannot be changed after it is added, and adds it again with **API key** or **OAuth**.
 

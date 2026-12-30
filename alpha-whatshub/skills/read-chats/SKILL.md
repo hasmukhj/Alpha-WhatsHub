@@ -5,6 +5,12 @@ description: Read, search and summarize WhatsApp chats. Use when the user asks w
 
 # Read and summarize WhatsApp chats
 
+## Official API numbers only
+
+This plugin works only with numbers connected through WhatsApp's official Meta Cloud API. Before any other WhatsApp tool, call `wa_list_numbers`, and `wa_get_number` if the provider is not shown. Continue only if the provider is `meta_cloud`.
+
+If the provider is anything else, such as a number linked with a QR code, or cannot be confirmed, stop. Do not list, read or send anything. Say: "This number is not connected through the official WhatsApp Business API, so this plugin cannot use it." The user can connect a Meta Cloud API number in the console.
+
 ## Pick the tool
 
 The connection covers one WhatsApp number. Use only the tools available in this conversation, with their actual inputs.
