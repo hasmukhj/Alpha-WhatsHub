@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "alphanso-whatshub": {
-      "type": "streamable-http",
+      "type": "http",
       "url": "https://whatsapp-mcp.alphanso-ai.in/mcp",
       "headers": {
         "Authorization": "Bearer ${user_config.api_key}"
